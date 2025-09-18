@@ -1,0 +1,123 @@
+OOP and SOLID Principles in Dart/Flutter 
+
+Week 1 Assessment.  
+
+ 
+
+My Name is >>>>>>Azza Sadawy 
+
+LinkedIn Post for this Week>>>>>https://www.linkedin.com/posts/azza-sadawy-a05891277_flutter-solid-cleancode-activity-7374142999900909568-FQ5k?utm_source=share&utm_medium=member_android&rcm=ACoAAEOVdWUBg-3lC99ADu1kpxQSu0XEBVlV8r8 
+
+ 
+
+My Repo on GitHub >>>>> https://github.com/azzas7dawy/solid-and-oop-assignment 
+
+ 
+
+ 
+
+ 
+
+ Multiple-Choice Assessment 
+Review each flawed Dart code snippet.  
+
+1- Question: What is the primary issue, and how to fix it for extensibility 
+(e.g., adding video in a Flutter app for displaying multi-type content)? 
+    
+
+ 
+
+Ans  >>  
+
+C- Ignoring the Open-Closed Principle and polymorphism through the use 
+of conditional type checks that necessitate code alterations to accom- 
+modate new content types like video, restricting extensibility without 
+modification; to fix, implement an abstract base class ContentItem with 
+a virtual build method, and create subclasses such as TextItem and Im- 
+ageItem that override build to handle specific rendering, enabling the 
+addition of new types like VideoItem through extension rather than in- 
+vasive changes, thus supporting scalable design 
+
+ 
+
+ 
+
+Reason >>> The code breaks the Open-Closed Principle because it uses conditional checks to handle content types, requiring modifications for new types. The fix is to use polymorphism: define an abstract ContentItem with a build method and create subclasses like TextItem, ImageItem, and VideoItem. This allows adding new types through extension without changing existing code. 
+
+ 
+
+ 
+
+2- Question: Identify the key violations and fix (e.g., in a user model in a 
+Flutter app using Firestore). 
+ 
+
+Answer>>>  
+
+C- Broken Encapsulation principle due to public fields that can be directly 
+modified without validation, risking invalid states like negative ages, 
+combined with a violation of the Single Responsibility Principle by em- 
+bedding database persistence logic within the model; to fix, privatize 
+fields with validated getters and setters to ensure data integrity, and 
+extract the persistence logic into a separate FirestoreService class, en- 
+hancing maintainability and adhering to the separation of concerns in 
+object-oriented design 
+
+ 
+
+Reson >> The code violates the Single Responsibility Principle because UserModel handles both data and persistence. It also violates the Dependency Inversion Principle by directly depending on Firestore. 
+
+ 
+
+ 
+
+ 
+
+3-What is wrong, and the best fix for widget safety (e.g., navi- 
+gation system in a Flutter app)? 
+ 
+B- Violation of the Liskov Substitution Principle because not all subclasses 
+like SettingsScreen can be substituted for the base Screen without risk- 
+ing runtime errors or unexpected behavior in client code such as Navi- 
+gationButton; to fix, introduce a Navigable interface implemented only 
+by screens that support navigation, or establish separate hierarchies 
+for navigable and non-navigable screens, preventing substitution fail- 
+ures and maintaining behavioral consistency in inheritance chains.  
+
+Reson>> This violates Liskov Substitution Principle (LSP) because not all subclasses of Screen can be substituted safely where a Screen is expected. 
+  
+
+ 
+
+4- 
+
+C- Violation of the Interface Segregation Principle by forcing implementing 
+classes to provide methods irrelevant to their context, such as network 
+handling on a simple button, resulting in unnecessary errors or code 
+bloat; to fix, split the large interface into smaller, role-specific ones 
+such as BasicController for init and dispose, and AdvancedController 
+for animation and network, allowing clients to depend only on what 
+they need and reducing interface pollution effectively. 
+   
+
+ 
+
+Reson  >> This code violates the Interface Segregation Principle because SimpleButtonController is forced to implement methods it doesn’t need (handleAnimation, handleNetwork). The fix is to split WidgetController into smaller, more specific interfaces (e.g., WidgetLifecycle, AnimationHandler, NetworkHandler), allowing classes to depend only on what they actually use. 
+
+ 
+
+5 - Core issue and refactor (e.g., in a notification service in a 
+Flutter app)? 
+
+C- Violation of the Dependency Inversion Principle by directly depending on and instantiating a concrete LocalNotificationService, creating tight coupling that hinders swapping implementations or testing; to fix, de- fine an abstract class or interface Notifier with the send method, and inject an instance of it via constructor or a dependency injection frame- work, allowing the class to depend on abstractions for greater flexibility and decoupling in the design 
+
+ 
+
+ 
+
+This design violates the Dependency Inversion Principle because AppNotifier directly depends on a concrete LocalNotificationService, causing tight coupling. The fix is to introduce an abstract Notifier interface and inject an implementation (e.g., LocalNotificationService) via constructor, so the class depends on abstractions, enabling flexibility, testability, and easier swapping of implementations. 
+
+ 
+
+ 
+ 
